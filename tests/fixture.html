@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instagram Seek Bar demo fixture</title>
+<style>
+:root{color-scheme:dark;font:16px system-ui,sans-serif;background:#0d121b;color:#edf7ff}
+*{box-sizing:border-box}body{margin:0;min-height:150vh}
+main{width:min(880px,92vw);margin:auto}
+header{height:72px;border-bottom:1px solid #223245;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.02em}
+.brand img{width:32px;height:32px}
+.tag{text-transform:uppercase;letter-spacing:.12em;font-weight:700;font-size:11px;color:#9db1ca}
+h1{font-size:38px;margin:30px 0 4px;letter-spacing:-.04em} p{margin:0 0 22px;color:#aebfd4}
+article{width:604px;max-width:100%;border:1px solid #34455b;border-radius:13px;overflow:hidden;background:#151f2d}
+article.reel{width:374px}
+.byline{display:flex;align-items:center;gap:10px;padding:12px 14px;font-size:13px;font-weight:600}
+.avatar{width:20px;height:20px;border-radius:50%;background:#75f0d1}
+video{display:block;width:100%;height:380px;object-fit:cover}
+.reel video{height:435px}
+.clip{overflow:hidden}.strip{display:flex;transition:transform .18s ease}
+.strip video{flex:0 0 100%;min-width:100%}
+.footer{padding:12px 14px;font-size:13px;color:#aebfd4;display:flex;justify-content:space-between;align-items:center}
+button{border:1px solid #4b617a;border-radius:6px;padding:5px 12px;background:#26364a;color:#eef7ff;font:inherit}
+#more{position:absolute;top:1060px;margin:16px 0;font-size:13px}
+aside{max-width:225px;padding:18px 0 0 2px}
+aside strong{display:block;font-size:17px;line-height:1.35;margin:5px 0 15px;letter-spacing:-.01em}
+aside p{line-height:1.58;font-size:13px}
+aside .tag{color:#75f0d1}
+.grid{display:grid;grid-template-columns:minmax(0,604px) 1fr;gap:34px}
+@media(max-width:740px){video{height:340px}h1{font-size:28px}.grid{display:block}aside{display:none}}
+</style>
+<main>
+<header><div class="brand"><img src="/icon.png" alt="">Instagram Seek Bar</div><div class="tag">Firefox · product demo</div></header>
+<h1></h1><p>A subtle timeline. Nothing else in the way.</p>
+<div class="grid"><article>
+  <div class="byline"><span class="avatar"></span> Instagram Seek Bar Studio <span class="tag" style="margin-left:auto">Original demo media</span></div>
+  <div class="clip"></div>
+  <div class="footer"><span>Soft horizons</span><button id="next" hidden>Next clip</button></div>
+</article><aside><div class="tag">One simple control</div><strong>See your place. Pick a moment.</strong><p>The timeline stays quiet until you hover or focus. Click or drag to jump within the visible video.</p><div class="tag">No extra controls</div><strong>No clutter. No tracking.</strong><p>Captured in Firefox with the actual add-on on a local demo. No Instagram account or posts are shown.</p></aside></div>
+<button id="more">Replace video</button>
+</main>
+<script>
+const path = location.pathname;
+const isCarousel = path.includes("carousel");
+const isReel = path.includes("reel");
+document.querySelector("h1").textContent = isCarousel ? "Seek the current carousel clip" : isReel ? "A timeline for vertical video" : "Jump straight to the good part";
+document.querySelector("article").classList.toggle("reel", isReel);
+const clip = document.querySelector(".clip");
+const add = id => Object.assign(document.createElement("video"), { id, src:"/fixture.webm", muted:true, preload:"auto" });
+if (isCarousel) {
+  const strip = document.createElement("div");
+  strip.className = "strip";
+  strip.append(add("first"), add("second"));
+  clip.append(strip);
+  const next = document.querySelector("#next");
+  next.hidden = false;
+  next.onclick = () => { strip.style.transform = "translateX(-100%)"; };
+} else clip.append(add("first"));
+document.querySelector("#more").onclick = () => clip.replaceChildren(add("new"));
+</script>
